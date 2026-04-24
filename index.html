@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × SailPoint | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> SailPoint Marketing Team · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight, depth, and deliverables Gather produces for identity security leaders — helping SailPoint sharpen positioning, outmaneuver CyberArk and Okta, and own the "adaptive identity" narrative. All within 7 days.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">8 studies</div><div class="lbl">Scoped for SailPoint</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CONCEPT TESTING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Concept Testing Engine</h2>
+        <div class="study-tag">Product Messaging & Packaging Validation · n=347 · 4 Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four messaging concepts for SailPoint's Identity Security Cloud were evaluated via conversational concept test with IT security decision-makers. Respondents engaged in adaptive dialogue probing initial reactions, differentiation from CyberArk and Okta, perceived value of AI-powered identity governance, and purchase intent triggers.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">74%</div><div class="lbl">Top Concept Appeal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.1/5</div><div class="lbl">Avg. Purchase Intent</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Would Replace Current Vendor</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="s1_scorecard"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Purchase Intent Distribution</div>
+        <div class="chart-wrap"><canvas id="s1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Purchase Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Migration complexity</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--mars-red);">52%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Unclear ROI timeline</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--coral);">41%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Existing vendor lock-in</span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--gold);">36%</div></div></div>
+        <div class="bar-item"><span class="bar-label">AI trust concerns</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--teal);">29%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Budget constraints</span><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--violet);">23%</div></div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'adaptive identity' framing immediately clicked. Most IGA vendors just talk about provisioning. SailPoint is talking about intelligence — that's what I need to pitch to my CISO."<div class="v-meta">— Male, 42, Director of IT Security, Concept A</div></div>
+      <div class="verbatim">"I like the unified platform angle but I've been burned by 'single pane of glass' promises before. Show me the integrations actually working, not a slide deck."<div class="v-meta">— Female, 37, VP InfoSec, Concept B</div></div>
+      <div class="verbatim">"Concept C felt too broad — identity for humans, machines, AND AI? That sounds like three products duct-taped together. Concept A made it feel intentional."<div class="v-meta">— Male, 45, CISO, Concept C</div></div>
+      <div class="verbatim">"If SailPoint can genuinely automate access certifications with AI, I'd move off CyberArk tomorrow. That one process alone costs us 400 hours per quarter."<div class="v-meta">— Female, 39, Identity Program Manager, Concept A</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: COMPETITIVE ANALYSIS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(255,107,107,0.08);">⚔️</div>
+      <div>
+        <h2>Competitive Intelligence</h2>
+        <div class="study-tag">Identity Security Share of Mind · n=423 · 6 Competitors Benchmarked</div>
+      </div>
+    </div>
+    <p class="study-intro">Head-to-head comparison of SailPoint against CyberArk, Okta, Microsoft Entra ID, Saviynt, and One Identity on feature perception, switching triggers, and loyalty drivers. Respondents dialogued through real vendor evaluation and renewal scenarios — including those who recently switched away from SailPoint.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">47%</div><div class="lbl">Preference vs. CyberArk</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3.6/5</div><div class="lbl">Switching Propensity Score</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">28%</div><div class="lbl">At-Risk SailPoint Loyalists</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">9</div><div class="lbl">Differentiators Identified</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Head-to-Head Attribute Wins — SailPoint vs. CyberArk</div>
+        <div class="chart-wrap"><canvas id="s2_heads"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Switching Triggers (% Citing)</div>
+        <div class="chart-wrap"><canvas id="s2_triggers"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Competitive Perception Radar — Top 4 Vendors</div>
+      <div class="chart-wrap"><canvas id="s2_radar"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"CyberArk has stronger PAM cred, but SailPoint owns IGA in my mind. The question is whether identity governance alone justifies the price when Entra ID comes bundled with our E5 license."<div class="v-meta">— Male, 48, CISO, Financial Services</div></div>
+      <div class="verbatim">"We evaluated Saviynt as a 'modern' alternative. Their UI is nicer on demos, but the connector library isn't close to SailPoint's IdentityIQ. That sealed it for us."<div class="v-meta">— Female, 36, Identity Architect, Healthcare</div></div>
+      <div class="verbatim">"Okta keeps creeping into governance. Their IGA isn't mature yet, but the single-vendor pitch to my CFO is compelling. SailPoint needs to address that directly."<div class="v-meta">— Male, 41, Director of IAM, Manufacturing</div></div>
+      <div class="verbatim">"Honestly, Microsoft Entra ID Governance is 'good enough' for 70% of what we need. SailPoint wins on the complex 30% — multi-cloud, non-employee, hybrid. The question is whether that 30% justifies the cost."<div class="v-meta">— Female, 44, VP IT, Retail</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: THOUGHT LEADERSHIP
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(148,97,234,0.08);">💡</div>
+      <div>
+        <h2>Thought Leadership Study</h2>
+        <div class="study-tag">Identity Security Narrative Research · n=289 Security Decision-Makers</div>
+      </div>
+    </div>
+    <p class="study-intro">Original research designed for SailPoint's content marketing and Navigate conference — surfaces counter-intuitive findings about how CISOs actually think about identity security, AI governance, and non-human identity risk. Three headline-grade findings ready for PR and analyst briefings.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">3</div><div class="lbl">Headline-Grade Findings</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">71%</div><div class="lbl">Agree Machine Identity Is Blind Spot</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">14</div><div class="lbl">Quotable Data Points</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">#1</div><div class="lbl">Barrier Nobody's Talking About</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Contrarian Finding — Where Industry Consensus Is Wrong</div>
+        <div class="chart-wrap"><canvas id="s3_contrarian"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">CISO Concerns Ranked by Urgency</div>
+        <div class="chart-wrap"><canvas id="s3_ranked"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Publishable Headline Findings</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px;">
+        <div style="background:rgba(0,61,165,0.06);border:1px solid rgba(0,61,165,0.15);border-radius:12px;padding:18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--mars-blue);margin-bottom:6px;">📰 Finding #1</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">"71% of security leaders say machine identities outnumber human identities 10:1 — yet only 23% have a formal governance program for them."</p>
+        </div>
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:6px;">📰 Finding #2</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">"The #1 identity breach vector isn't compromised credentials — it's orphaned accounts from departed employees. 64% have no automated deprovisioning."</p>
+        </div>
+        <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:6px;">📰 Finding #3</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">"AI agents are creating identities faster than security teams can govern them. 58% of orgs have no policy for AI-initiated access requests."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Everyone talks about zero trust adoption — the real blocker is that nobody knows how many identities they actually have. You can't govern what you can't see."<div class="v-meta">— VP Security, Fortune 500 Manufacturing</div></div>
+      <div class="verbatim">"We have 47,000 service accounts and maybe 3 people who understand what they all do. That's the real identity crisis, not phishing."<div class="v-meta">— CISO, Healthcare System</div></div>
+      <div class="verbatim">"AI agents are spinning up API keys and service connections autonomously now. We're 18 months away from a major breach caused by an AI identity nobody governed."<div class="v-meta">— Director of IAM, Tech Company</div></div>
+      <div class="verbatim">"The analyst reports focus on PAM and SSO. But the conversation in my boardroom is about identity governance for our non-employee workforce — contractors, bots, partners. That's the unglamorous crisis."<div class="v-meta">— CISO, Financial Services</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: BRAND TRACKER & SENTIMENT
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(61,213,152,0.08);">📊</div>
+      <div>
+        <h2>Brand Tracker & Sentiment</h2>
+        <div class="study-tag">Quarterly Identity Security Brand Health · n=503 · Wave 4 of 4</div>
+      </div>
+    </div>
+    <p class="study-intro">Longitudinal study tracking SailPoint's unaided awareness, consideration, and emotional associations vs. CyberArk, Okta, Microsoft Entra ID, and Saviynt among IT security buyers. Sentiment vectors extracted from open-ended verbatims reveal how the "adaptive identity" positioning is landing in market.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+8pts</div><div class="lbl">Unaided Awareness YoY</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">69%</div><div class="lbl">Net Positive Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">#2</div><div class="lbl">Consideration Rank (Behind CyberArk)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">22</div><div class="lbl">Sentiment Themes Surfaced</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Brand Perception Radar — Identity Security Vendors</div>
+        <div class="chart-wrap"><canvas id="s4_perceptual"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Sentiment Trend (4 Waves, Indexed to 100)</div>
+        <div class="chart-wrap"><canvas id="s4_trend"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Unaided Awareness Over Time</div>
+      <div class="chart-wrap"><canvas id="s4_awareness"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"SailPoint is the brand I associate with identity governance. Full stop. When I say 'IGA' in a meeting, people think SailPoint — that's powerful."<div class="v-meta">— Male, 46, CISO, Energy Sector</div></div>
+      <div class="verbatim">"Their cloud pivot feels genuine. A year ago I worried they were legacy on-prem. The Identity Security Cloud messaging is landing."<div class="v-meta">— Female, 38, VP IT Security, Retail</div></div>
+      <div class="verbatim">"I trust SailPoint on governance but CyberArk on PAM. The problem is CyberArk is now saying they do governance too. SailPoint needs to hold that line harder."<div class="v-meta">— Male, 51, Director of Security, Banking</div></div>
+      <div class="verbatim">"The Navigate conference content is exceptional — better than RSA for my specific job. That builds brand affinity you can't buy with ads."<div class="v-meta">— Female, 33, Identity Engineer, SaaS Company</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: USAGE & OCCASION MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(61,213,152,0.08);">🗓️</div>
+      <div>
+        <h2>Usage & Occasion Mapping</h2>
+        <div class="study-tag">Identity Security Demand-Space Discovery · n=378 · 9 Use Cases Analyzed</div>
+      </div>
+    </div>
+    <p class="study-intro">Maps when, why, and how identity security buyers engage with vendor content, evaluate solutions, and trigger purchasing events. Surfaces the exact organizational "occasions" — audit season, breach response, cloud migration, board presentation — where SailPoint's Identity Security Cloud and IdentityIQ are considered, chosen, or passed over.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">9</div><div class="lbl">Demand Spaces Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3.4</div><div class="lbl">Avg. Eval Triggers per Year</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">43%</div><div class="lbl">SailPoint Share of Audit Occasion</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">$2.1M</div><div class="lbl">Avg. Deal Size at "Board Mandate" Trigger</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Evaluation Trigger × Vendor Consideration Heat Map</div>
+        <div class="chart-wrap"><canvas id="s5_heatmap"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Need Moments by Buyer Journey Stage</div>
+        <div class="chart-wrap"><canvas id="s5_daypart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Occasion Opportunity Map — Where SailPoint Wins vs. Loses</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px;">
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">✅ SailPoint Wins</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">Compliance audit prep (SOX, HIPAA), access certification campaigns, complex hybrid on-prem + cloud governance. <strong>43% first-choice.</strong></p>
+        </div>
+        <div style="background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">⚠️ Contested</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">Cloud-first greenfield deployments (Saviynt competitive), post-breach identity overhaul (CyberArk leads on urgency narrative). <strong>SailPoint at 31%.</strong></p>
+        </div>
+        <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">❌ SailPoint Loses</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">SSO/MFA-first purchases (Okta owns), Microsoft-stack consolidation plays (Entra ID bundling). <strong>SailPoint at 14%.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Audit season is when SailPoint earns its keep. I couldn't pass SOX without the access certification reports. That's when I remember why we pay for this."<div class="v-meta">— Female, 42, IT Compliance Manager, Manufacturing</div></div>
+      <div class="verbatim">"After our breach, leadership wanted a PAM solution yesterday. CyberArk won that conversation before SailPoint even got in the room. Governance felt like a 'phase 2' conversation."<div class="v-meta">— Male, 39, Director of Security, Healthcare</div></div>
+      <div class="verbatim">"We were greenfield cloud — Saviynt and SailPoint Identity Security Cloud were neck and neck. SailPoint's connector library tipped it. But I almost went with the challenger."<div class="v-meta">— Male, 36, Cloud Security Architect, Tech</div></div>
+      <div class="verbatim">"The board asked 'why not just use Microsoft?' and I spent 45 minutes explaining why Entra ID Governance isn't enough. SailPoint needs to give me that ammunition in a one-pager."<div class="v-meta">— Female, 47, CISO, Financial Services</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 6: CATEGORY TRENDS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(255,182,68,0.08);">📈</div>
+      <div>
+        <h2>Category Trends & Emerging Spaces</h2>
+        <div class="study-tag">Identity Security Forward-Looking Landscape · n=412 · 6-Month Signal Scan</div>
+      </div>
+    </div>
+    <p class="study-intro">Surfaces emerging behaviors, unmet needs, and white-space opportunities within identity security. Covers the rise of AI agent identity, non-employee risk management, cloud infrastructure entitlement management (CIEM), and the convergence of IGA and PAM — critical for SailPoint's innovation pipeline and Navigate conference roadmap positioning.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">5</div><div class="lbl">White-Space Opportunities</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">34%</div><div class="lbl">CIEM Interest Growth YoY</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">19</div><div class="lbl">Emerging Behaviors Tracked</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">2.7×</div><div class="lbl">AI Identity Signal Acceleration</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Trend Momentum Index — Identity Security Categories</div>
+        <div class="chart-wrap"><canvas id="s6_momentum"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">White-Space Sizing — Buyer Interest vs. Market Maturity</div>
+        <div class="chart-wrap"><canvas id="s6_whitespace"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Emerging Opportunity Spotlight</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;">
+        <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🤖 AI Agent Identity Governance</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">58% of enterprises say AI agents are creating identities with no governance framework. SailPoint's new Agent Identity Security product is perfectly timed — but awareness is at just 12%. <strong>First-mover window: 12–18 months.</strong></p>
+        </div>
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">☁️ CIEM Convergence with IGA</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">Buyers want cloud entitlement management inside their IGA platform, not as a point solution. 67% say they'd consolidate if one vendor did both well. SailPoint's CIEM capability is underleveraged in market messaging.</p>
+        </div>
+        <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">👤 Non-Employee Lifecycle Explosion</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">Contractors, partners, and gig workers now represent 38% of identities but only 11% of governance spend. SailPoint's Non-Employee Risk Management module is addressing a market growing at 41% CAGR.</p>
+        </div>
+        <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🔐 IGA + PAM Convergence</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">CyberArk's governance acquisitions and SailPoint's access risk management signal convergence. 52% of buyers want one platform. The winner of this narrative owns the next 5 years.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Nobody in the identity space has solved AI agent governance yet — the first vendor to make it simple wins an entirely new budget line in my org."<div class="v-meta">— Male, 43, VP Security Architecture, Technology</div></div>
+      <div class="verbatim">"I'm buying Wiz for CIEM because SailPoint never told me they could do it. That's a messaging failure, not a product gap."<div class="v-meta">— Female, 37, Cloud Security Lead, Financial Services</div></div>
+      <div class="verbatim">"Non-employee identity is a ticking time bomb. We onboard 200 contractors a month and offboard maybe 60%. SailPoint's non-employee module is exactly what I need — I just learned it existed."<div class="v-meta">— Male, 40, Identity Program Director, Pharma</div></div>
+      <div class="verbatim">"The category is fragmenting. I don't want five identity point solutions. I want one platform that does IGA, PAM-lite, CIEM, and non-employee. Whoever gets there first owns my budget."<div class="v-meta">— Female, 49, CISO, Retail</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 7: GENERATIONAL DEEP-DIVE
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(255,107,107,0.08);">👥</div>
+      <div>
+        <h2>Generational Deep-Dive — Security Buyer Cohorts</h2>
+        <div class="study-tag">Emerging CISO · Mid-Career Leader · Senior Executive · n=462 (154 per cohort)</div>
+      </div>
+    </div>
+    <p class="study-intro">Adaptive conversations tuned to three buyer cohorts — emerging security leaders (28–35), mid-career IAM directors (36–45), and senior CISOs/VPs (46–58). Surfaces how purchase drivers, content consumption, vendor evaluation, and brand expectations differ dramatically across career stages — critical for SailPoint's marketing segmentation and Navigate conference programming.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">4.1×</div><div class="lbl">Emerging Leaders Use Community</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">62%</div><div class="lbl">Mid-Career Switch Willingness</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">76%</div><div class="lbl">Senior CISO Vendor Loyalty</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">14</div><div class="lbl">Cross-Cohort Differences</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Purchase Drivers by Buyer Cohort</div>
+        <div class="chart-wrap"><canvas id="s7_drivers"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Content Channel Trust by Cohort</div>
+        <div class="chart-wrap"><canvas id="s7_channels"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Cohort Persona Summary</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px;">
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">🚀 Emerging Leaders (28–35)</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">Hands-on implementers. Evaluate via GitHub, community forums, and peer Slack channels. Want self-service demos. Over-index on developer documentation quality. Influence but don't sign.</p>
+        </div>
+        <div style="background:rgba(0,61,165,0.06);border:1px solid rgba(0,61,165,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--mars-blue);margin-bottom:4px;">📋 Mid-Career Directors (36–45)</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">Build the business case. Need ROI calculators, analyst reports, and customer stories from their vertical. Most active vendor evaluators. SailPoint's Business Value Calculator resonates strongly here.</p>
+        </div>
+        <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🏛️ Senior CISOs (46–58)</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">Relationship-driven. Vendor trust built through conferences, peer networks, and executive briefings. Slow to switch but high lifetime value. Navigate conference is the #1 touchpoint.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I evaluate identity tools by reading the API docs first. If the developer experience sucks, I won't recommend it to my boss no matter how good the sales deck is."<div class="v-meta">— Male, 31, Identity Engineer, Emerging Leader</div></div>
+      <div class="verbatim">"Gartner's Magic Quadrant is the slide I put in front of my VP. If SailPoint isn't a Leader, the conversation gets 3× harder. That matters more than any demo."<div class="v-meta">— Female, 41, Director of IAM, Mid-Career</div></div>
+      <div class="verbatim">"I've known my SailPoint account exec for six years. That relationship is worth more than a 15% savings from Saviynt. Switching costs aren't just technical — they're relational."<div class="v-meta">— Male, 53, CISO, Senior Executive</div></div>
+      <div class="verbatim">"SailPoint's community forums are decent but Reddit and the Identity Management Discord have more honest answers. Meet us where we already are."<div class="v-meta">— Female, 29, Security Analyst, Emerging Leader</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 8: CUSTOMER JOURNEY
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(77,141,255,0.08);">🛤️</div>
+      <div>
+        <h2>Customer Journey Mapping</h2>
+        <div class="study-tag">Awareness → Evaluation → Deployment → Renewal · n=391 · 7 Journey Stages</div>
+      </div>
+    </div>
+    <p class="study-intro">End-to-end journey mapped through conversational interviews with SailPoint customers and prospects who evaluated but didn't choose SailPoint. Surfaces friction points in the sales cycle, delight moments during deployment, and the exact stage where each buyer segment drops out — including the critical "Entra ID Good Enough?" consideration gate.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">7</div><div class="lbl">Journey Stages Mapped</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">34%</div><div class="lbl">Drop-Off at Pricing/Proposal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">4.3/5</div><div class="lbl">Post-Deployment Satisfaction</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">6</div><div class="lbl">Friction Points Identified</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Journey Funnel — Stage Drop-Off Rate</div>
+        <div class="chart-wrap"><canvas id="s8_funnel"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Emotional Peaks & Valleys by Stage</div>
+        <div class="chart-wrap"><canvas id="s8_emotion"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Critical Friction Points & Quick Wins</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;">
+        <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🔴 Friction: Pricing Transparency</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">34% of prospects drop off at the proposal stage. Top reason: "I couldn't get a ballpark price without a sales call." Competitors like Saviynt offer self-service pricing calculators.</p>
+        </div>
+        <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🔴 Friction: POC to Production Gap</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">22% of buyers who complete a POC stall before production deployment. Key reason: "The POC was scoped too narrowly — production complexity surprised us."</p>
+        </div>
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">🟢 Delight: Customer Success Team</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">SailPoint's customer success program scores 4.3/5 — highest in the category. Buyers specifically cite "Success Acceleration Services" as the reason they renew.</p>
+        </div>
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px;">
+          <h4 style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">🟢 Delight: Navigate Conference</h4>
+          <p style="font-size:12px;line-height:1.5;color:var(--text2);">87% of Navigate attendees say it deepened their commitment to SailPoint. The conference is the #1 retention and expansion touchpoint.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I spent three weeks trying to understand SailPoint's pricing model before giving up and scheduling a call. By that point, I'd already gotten a quote from Saviynt. Make it easier."<div class="v-meta">— Male, 38, Director of IT, Healthcare</div></div>
+      <div class="verbatim">"The deployment was painful — not because the product was bad, but because our POC only covered 3 apps. Production was 200 apps. The gap was enormous. SailPoint's PS team saved us."<div class="v-meta">— Female, 44, Identity Program Lead, Financial Services</div></div>
+      <div class="verbatim">"Our customer success manager is the reason I renewed. She understood our business better than my own team in some areas. That's SailPoint's real competitive moat."<div class="v-meta">— Male, 47, CISO, Retail</div></div>
+      <div class="verbatim">"I went to Navigate skeptical and came back an advocate. Seeing the roadmap for machine identity and AI governance made me confident we'd bet on the right vendor for the next five years."<div class="v-meta">— Female, 35, Security Architect, Technology</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for SailPoint</div>
+    <p class="s-desc">We recommend starting with competitive intelligence or thought leadership research — high-impact studies that feed directly into Navigate content and campaign strategy.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CONCEPT TESTING ═══
+new Chart(document.getElementById('s1_scorecard'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Adaptive Identity"', 'Concept B\n"Unified Platform"', 'Concept C\n"AI-First Security"', 'Concept D\n"Zero Trust Engine"'],
+    datasets: [
+      {label:'Appeal', data:[74,68,61,66], backgroundColor:COLORS.blue},
+      {label:'Uniqueness', data:[69,52,71,48], backgroundColor:COLORS.teal},
+      {label:'Relevance', data:[73,71,57,64], backgroundColor:COLORS.gold},
+      {label:'Purchase Intent', data:[68,63,54,59], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely evaluate','Probably evaluate','Might evaluate','Probably not','Definitely not'],
+    datasets: [
+      {label:'Concept A', data:[26,42,19,9,4], backgroundColor:COLORS.blue},
+      {label:'Concept B', data:[21,41,22,12,4], backgroundColor:COLORS.teal},
+      {label:'Concept C', data:[17,33,28,16,6], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: COMPETITIVE ANALYSIS ═══
+new Chart(document.getElementById('s2_heads'), {
+  type: 'bar',
+  data: {
+    labels: ['IGA Depth','Cloud Native','AI/ML Capability','Connector Library','Ease of Deploy','Pricing Value','Brand Trust','Support Quality'],
+    datasets: [
+      {label:'SailPoint Wins', data:[78,62,59,84,41,38,72,68], backgroundColor:COLORS.blue},
+      {label:'CyberArk Wins', data:[22,38,41,16,59,62,28,32], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s2_triggers'), {
+  type: 'bar',
+  data: {
+    labels: ['Price increase\nat renewal','Poor support\nexperience','Competitor\ninnovation','Platform\nconsolidation','Compliance\nfailure','M&A / org\nrestructure','Breach\nincident'],
+    datasets: [{
+      data: [48,39,36,33,27,22,18],
+      backgroundColor: [COLORS.red, COLORS.coral, COLORS.gold, COLORS.teal, COLORS.blue, COLORS.violet, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('s2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['IGA Maturity', 'Cloud Architecture', 'AI Innovation', 'Pricing', 'Ease of Use', 'Brand Trust', 'Support', 'Integrations'],
+    datasets: [
+      {label:'SailPoint', data:[92,74,68,52,58,78,72,88], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:'CyberArk', data:[61,68,62,56,52,74,64,72], borderColor:COLORS.coral, backgroundColor:'rgba(255,107,107,0.08)', pointBackgroundColor:COLORS.coral},
+      {label:'Okta', data:[42,82,58,64,78,68,66,64], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+      {label:'Saviynt', data:[71,78,64,72,68,48,52,58], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:10,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: THOUGHT LEADERSHIP ═══
+new Chart(document.getElementById('s3_contrarian'), {
+  type: 'bar',
+  data: {
+    labels: ['"Zero Trust is our\ntop priority"', '"We have full identity\nvisibility"', '"AI will replace\nidentity teams"', '"PAM is more critical\nthan IGA"', '"Our identity program\nis mature"'],
+    datasets: [
+      {label:'What CISOs Say Publicly', data:[87,62,44,58,51], backgroundColor:COLORS.text2},
+      {label:'What They Actually Believe (Gather)', data:[43,19,12,34,18], backgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s3_ranked'), {
+  type: 'bar',
+  data: {
+    labels: ['Orphaned account\naccumulation','Machine identity\nsprawl','AI agent access\ngaps','Third-party /\ncontractor risk','Cloud entitlement\ncreep','Credential\ncompromise','Insider threat'],
+    datasets: [{
+      label:'Urgency Score',
+      data: [84,79,73,71,67,62,58],
+      backgroundColor: [COLORS.red, COLORS.blue, COLORS.violet, COLORS.gold, COLORS.teal, COLORS.coral, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:100},y:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: BRAND TRACKER ═══
+new Chart(document.getElementById('s4_perceptual'), {
+  type: 'radar',
+  data: {
+    labels: ['Innovation', 'Trust', 'Ease of Use', 'Value', 'Vision', 'Support'],
+    datasets: [
+      {label:'SailPoint', data:[72,81,56,54,78,74], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:'CyberArk', data:[64,78,52,51,62,66], borderColor:COLORS.coral, backgroundColor:'rgba(255,107,107,0.08)', pointBackgroundColor:COLORS.coral},
+      {label:'Okta', data:[68,66,81,62,64,62], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+      {label:'Saviynt', data:[74,48,72,71,68,52], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s4_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025'],
+    datasets: [
+      {label:'SailPoint', data:[100,103,106,108], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:5},
+      {label:'CyberArk', data:[100,104,109,114], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:5},
+      {label:'Okta', data:[100,99,97,95], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:5},
+      {label:'Saviynt', data:[100,108,113,119], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:5},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:88,max:125,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s4_awareness'), {
+  type: 'bar',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025'],
+    datasets: [
+      {label:'SailPoint', data:[41,44,47,49], backgroundColor:COLORS.blue},
+      {label:'CyberArk', data:[52,54,55,57], backgroundColor:COLORS.coral},
+      {label:'Okta', data:[68,67,66,65], backgroundColor:COLORS.gold},
+      {label:'Saviynt', data:[18,22,26,29], backgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:80,ticks:{callback:v=>v+'%'}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: USAGE & OCCASION MAPPING ═══
+new Chart(document.getElementById('s5_heatmap'), {
+  type: 'bar',
+  data: {
+    labels: ['Compliance\nAudit Prep','Post-Breach\nResponse','Cloud\nMigration','Board\nMandate','Vendor\nConsolidation','New Reg\nRequirement','M&A\nIntegration'],
+    datasets: [
+      {label:'SailPoint', data:[43,26,34,38,31,37,28], backgroundColor:COLORS.blue},
+      {label:'CyberArk', data:[22,41,24,28,26,21,24], backgroundColor:COLORS.coral},
+      {label:'Okta', data:[14,12,22,11,21,16,14], backgroundColor:COLORS.gold},
+      {label:'Microsoft Entra', data:[18,16,31,19,28,22,18], backgroundColor:COLORS.text2},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:55,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s5_daypart'), {
+  type: 'line',
+  data: {
+    labels: ['Awareness\n(Passive)','Problem\nRecognition','Research\n(Active)','Vendor\nShortlist','POC /\nEval','Proposal\nReview','Decision'],
+    datasets: [
+      {label:'Compliance-Driven', data:[12,34,58,72,64,52,48], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.1)', fill:true, tension:0.4, pointRadius:4},
+      {label:'Breach-Triggered', data:[8,82,76,68,55,48,44], borderColor:COLORS.coral, backgroundColor:'rgba(255,107,107,0.1)', fill:true, tension:0.4, pointRadius:4},
+      {label:'Strategic Initiative', data:[28,38,52,61,68,58,54], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.1)', fill:true, tension:0.4, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,title:{display:true,text:'Engagement Intensity →',font:{weight:'600'}}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 6: CATEGORY TRENDS ═══
+new Chart(document.getElementById('s6_momentum'), {
+  type: 'bar',
+  data: {
+    labels: ['AI Agent\nIdentity','CIEM','Non-Employee\nRisk Mgmt','Data Access\nSecurity','Machine\nIdentity','IGA + PAM\nConvergence','Password\nManagement','Traditional\nIGA'],
+    datasets: [
+      {label:'2024 Interest', data:[28,42,44,36,51,38,62,78], backgroundColor:'rgba(85,99,119,0.3)'},
+      {label:'2025 Interest', data:[73,67,63,58,72,59,58,74], backgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s6_whitespace'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'AI Agent Identity', data:[{x:86,y:18}], backgroundColor:COLORS.red, pointRadius:16},
+      {label:'CIEM Convergence', data:[{x:78,y:34}], backgroundColor:COLORS.gold, pointRadius:14},
+      {label:'Non-Employee Lifecycle', data:[{x:74,y:28}], backgroundColor:COLORS.teal, pointRadius:13},
+      {label:'Data Access Security', data:[{x:68,y:42}], backgroundColor:COLORS.violet, pointRadius:12},
+      {label:'IGA + PAM Platform', data:[{x:72,y:48}], backgroundColor:COLORS.blue, pointRadius:12},
+      {label:'Machine Identity Mgmt', data:[{x:82,y:38}], backgroundColor:COLORS.coral, pointRadius:13},
+      {label:'Identity Observability', data:[{x:58,y:22}], backgroundColor:'#8B9DAF', pointRadius:10},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Buyer Interest →',font:{weight:'600'}},min:45,max:100},
+      y:{title:{display:true,text:'Market Maturity →',font:{weight:'600'}},min:10,max:60}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Interest ${ctx.parsed.x}, Maturity ${ctx.parsed.y}`}}
+    }
+  }
+});
+
+// ═══ STUDY 7: GENERATIONAL DEEP-DIVE ═══
+new Chart(document.getElementById('s7_drivers'), {
+  type: 'bar',
+  data: {
+    labels: ['Product\nCapability','Analyst\nRatings','Peer\nRecommend','Price /\nValue','Ease of\nDeployment','Vendor\nRelationship','API / Dev\nExperience','Brand\nReputation'],
+    datasets: [
+      {label:'Emerging (28–35)', data:[82,34,71,58,76,28,88,42], backgroundColor:COLORS.teal},
+      {label:'Mid-Career (36–45)', data:[74,78,62,72,64,52,48,68], backgroundColor:COLORS.blue},
+      {label:'Senior (46–58)', data:[68,72,44,48,38,84,22,82], backgroundColor:COLORS.violet},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('s7_channels'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Vendor Conferences','Analyst Reports','Peer Community / Reddit','Product Docs / GitHub','LinkedIn','Industry Webinars','Direct Sales Rep'],
+    datasets: [{
+      data: [22,18,17,16,12,9,6],
+      backgroundColor: [COLORS.blue, COLORS.gold, COLORS.teal, COLORS.deep, COLORS.coral, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}
+  }
+});
+
+// ═══ STUDY 8: CUSTOMER JOURNEY ═══
+new Chart(document.getElementById('s8_funnel'), {
+  type: 'bar',
+  data: {
+    labels: ['Awareness','Research','Shortlist','POC / Eval','Proposal','Decision','Deployment'],
+    datasets: [{
+      label:'Remaining in Funnel',
+      data: [100,78,54,41,27,19,16],
+      backgroundColor: [COLORS.blue, COLORS.blue, COLORS.teal, COLORS.teal, COLORS.gold, COLORS.coral, COLORS.red],
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('s8_emotion'), {
+  type: 'line',
+  data: {
+    labels: ['Awareness','Research','Shortlist','POC / Eval','Proposal','Decision','Deployment','Renewal'],
+    datasets: [
+      {label:'Emotional Score (SailPoint)', data:[62,71,68,78,48,72,84,81], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.1)', fill:true, tension:0.4, pointRadius:6},
+      {label:'Category Average', data:[58,64,61,66,52,64,68,62], borderColor:COLORS.text2, backgroundColor:'rgba(85,99,119,0.08)', fill:true, tension:0.4, pointRadius:4, borderDash:[5,5]},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      y:{min:30,max:100,title:{display:true,text:'Satisfaction / Confidence →',font:{weight:'600'}}},
+      x:{ticks:{font:{size:9}}}
+    },
+    plugins:{
+      legend:{position:'bottom'},
+      annotation:{}
+    }
+  }
+});
+</script>
+</body>
+</html>
